@@ -11,7 +11,10 @@ from scion_sdk.connector import build_server
 
 mcp_server = importlib.import_module("audio_transcriber.mcp_server")
 
-pytestmark = pytest.mark.spec("CONN-AUDIO-TRANSCRIBER-R005")
+pytestmark = [
+    pytest.mark.spec("CONN-AUDIO-TRANSCRIBER-CONNECTOR-CONTENT-R002"),
+    pytest.mark.spec("CONN-AUDIO-TRANSCRIBER-R005"),
+]
 
 DAY = 86400
 BASE = 1_767_225_600  # 2026-01-01T00:00:00Z

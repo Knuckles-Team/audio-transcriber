@@ -58,6 +58,7 @@ class _Backend:
         }
 
 
+@pytest.mark.spec("TRANSCRIBE-R002.2")
 def test_typed_result_carries_language_timestamps_and_diarisation_report():
     backend = _Backend()
     result = transcribe_speech(
@@ -84,6 +85,7 @@ def test_typed_result_carries_language_timestamps_and_diarisation_report():
     assert result.converted is False
 
 
+@pytest.mark.spec("TRANSCRIBE-R002.1")
 @pytest.mark.parametrize(
     ("mutate", "code"),
     [
@@ -101,6 +103,7 @@ def test_caller_errors_are_typed_refusals_with_zero_backend_calls(mutate, code):
     assert backend.calls == []
 
 
+@pytest.mark.spec("TRANSCRIBE-R002.1")
 def test_size_and_duration_limits_refuse():
     backend = _Backend(duration=900.0)
     raw = _wav(seconds=1.0)
@@ -114,6 +117,7 @@ def test_size_and_duration_limits_refuse():
     assert too_long.refusal_code == "MEDIA_TOO_LONG" and too_long.text == ""
 
 
+@pytest.mark.spec("TRANSCRIBE-R002.1")
 def test_backend_failure_never_fabricates_text():
     def broken(path, **kwargs):
         raise RuntimeError("model missing")
@@ -124,6 +128,7 @@ def test_backend_failure_never_fabricates_text():
     assert result.refusal_code == "TRANSCRIPTION_FAILED" and result.text == ""
 
 
+@pytest.mark.spec("TRANSCRIBE-R002.3")
 @pytest.mark.skipif(
     shutil.which("ffmpeg") is None, reason="ffmpeg binary not installed"
 )
@@ -139,6 +144,7 @@ def test_non_canonical_audio_is_converted_with_ffmpeg():
     assert path.name == "normalized.wav" and head == b"RIFF"
 
 
+@pytest.mark.spec("TRANSCRIBE-R002.3")
 def test_undecodable_media_without_ffmpeg_falls_through_and_with_ffmpeg_refuses(
     monkeypatch,
 ):
@@ -153,6 +159,8 @@ def test_undecodable_media_without_ffmpeg_falls_through_and_with_ffmpeg_refuses(
     assert backend.calls[0][0].suffix in {".ogg", ".oga", ".bin"}
 
 
+@pytest.mark.spec("TRANSCRIBE-R002.1")
+@pytest.mark.spec("TRANSCRIBE-R002")
 def test_transcribe_speech_tool_is_registered_typed_and_returns_the_contract(
     monkeypatch,
 ):
@@ -199,6 +207,7 @@ def test_transcribe_speech_tool_is_registered_typed_and_returns_the_contract(
     assert out["backend"] == "object"
 
 
+@pytest.mark.spec("TRANSCRIBE-R002.4")
 def test_device_probe_needs_no_torch(monkeypatch):
     import builtins
 
@@ -215,6 +224,7 @@ def test_device_probe_needs_no_torch(monkeypatch):
     assert at._ctranslate2_device() in {"cpu", "cuda"}
 
 
+@pytest.mark.spec("TRANSCRIBE-R002.4")
 @pytest.mark.skipif(
     shutil.which("ffmpeg") is None, reason="ffmpeg binary not installed"
 )

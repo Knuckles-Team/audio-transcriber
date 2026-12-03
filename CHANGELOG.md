@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.3.14] - 2026-12-03
+
+### Added
+- Meeting transcript tools `meeting_append`, `meeting_correct`, `meeting_finalize` and `meeting_get_final` served through the SDK meeting tool registration (`CONN-AUDIO-TRANSCRIBER-R004`). The tenant comes from the verified engine connection, never from arguments. Calls refuse with the SDK capability error until the pinned engine client serves `meeting_transcript_revision`.
+- Local-inference and egress tests for transcription (`TRANSCRIBE-R001`); tests are bound to their spec rows.
+
 ## [2.3.13] - 2026-12-03
 
 ### Changed

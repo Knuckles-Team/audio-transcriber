@@ -15,7 +15,8 @@ ID = "CONN-AUDIO-TRANSCRIBER-SDK-CENTRALIZATION-R001"
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 
 
-@pytest.mark.spec(f"{ID}.1")
+@pytest.mark.spec("CONN-AUDIO-TRANSCRIBER-SDK-CENTRALIZATION-R001.1")
+@pytest.mark.spec("CONN-AUDIO-TRANSCRIBER-SDK-CENTRALIZATION-R001")
 async def test_secure_stream_uses_the_tls_profile() -> None:
     context = ssl.create_default_context()
     profile = MagicMock(ssl_context=context)
@@ -39,7 +40,7 @@ async def test_secure_stream_uses_the_tls_profile() -> None:
         assert resolve.call_count == 1
 
 
-@pytest.mark.spec(f"{ID}.2")
+@pytest.mark.spec("CONN-AUDIO-TRANSCRIBER-SDK-CENTRALIZATION-R001.2")
 def test_websockets_comes_from_the_sdk_stream_extra() -> None:
     text = (ROOT / "pyproject.toml").read_text()
     assert "websockets" not in text

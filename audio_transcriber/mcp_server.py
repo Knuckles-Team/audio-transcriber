@@ -683,6 +683,44 @@ def register_transcript_tools(mcp: FastMCP):
         }
 
 
+class _ContextEngine:
+    """The engine client of the process-installed ingest service, bound on first use.
+
+    The tenant comes from the verified connection the service holds, never from
+    tool arguments.
+    """
+
+    async def meeting_transcript_revision(self, request: Any) -> Any:
+        import asyncio
+
+        from scion_sdk.ingest import current_ingest
+
+        service = current_ingest()
+        client = service._transport._client
+        call = client.meeting_transcript_revision(request)
+        loop = service._loop
+        if loop is None:
+            return await call
+        return await asyncio.wrap_future(asyncio.run_coroutine_threadsafe(call, loop))
+
+
+def register_meeting_segment_tools(mcp: FastMCP):
+    """Register the SDK meeting transcript tools (append, correct, finalize, get final)."""
+    import time
+
+    from scion_sdk.meeting import MeetingTranscriptClient
+    from scion_sdk.meeting.tools import register_meeting_tools
+
+    register_meeting_tools(
+        mcp,
+        MeetingTranscriptClient(
+            _ContextEngine(),
+            clock_ms=lambda: int(time.time() * 1000),
+            provenance_ref="audio-transcriber",
+        ),
+    )
+
+
 def register_misc_tools(mcp: FastMCP):
     """Register miscellaneous tools like health check."""
 

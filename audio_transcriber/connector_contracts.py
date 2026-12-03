@@ -331,6 +331,94 @@ CONTRACTS = (
             ),
         ),
     ),
+    ToolUseContract(
+        task="meeting-append",
+        steps=(
+            ToolStep(
+                tool="meeting_append",
+                params=("segments",),
+                result=("result",),
+                refusals=(
+                    Refusal(
+                        code="ACCESS_DENIED",
+                        when="the credential lacks access to the operation",
+                    ),
+                    Refusal(
+                        code="INVALID_ARGUMENT",
+                        when="the upstream system rejects the input",
+                    ),
+                ),
+            ),
+        ),
+    ),
+    ToolUseContract(
+        task="meeting-correct",
+        steps=(
+            ToolStep(
+                tool="meeting_correct",
+                params=("segment",),
+                result=("result",),
+                refusals=(
+                    Refusal(
+                        code="ACCESS_DENIED",
+                        when="the credential lacks access to the operation",
+                    ),
+                    Refusal(
+                        code="INVALID_ARGUMENT",
+                        when="the upstream system rejects the input",
+                    ),
+                ),
+            ),
+        ),
+    ),
+    ToolUseContract(
+        task="meeting-finalize",
+        steps=(
+            ToolStep(
+                tool="meeting_finalize",
+                params=(
+                    "final_revision",
+                    "meeting_id",
+                    "ordered_segment_ids",
+                ),
+                result=("result",),
+                refusals=(
+                    Refusal(
+                        code="ACCESS_DENIED",
+                        when="the credential lacks access to the operation",
+                    ),
+                    Refusal(
+                        code="INVALID_ARGUMENT",
+                        when="the upstream system rejects the input",
+                    ),
+                ),
+            ),
+        ),
+    ),
+    ToolUseContract(
+        task="meeting-get-final",
+        steps=(
+            ToolStep(
+                tool="meeting_get_final",
+                params=(
+                    "final_revision",
+                    "meeting_id",
+                    "ordered_segment_ids",
+                ),
+                result=("result",),
+                refusals=(
+                    Refusal(
+                        code="ACCESS_DENIED",
+                        when="the credential lacks access to the operation",
+                    ),
+                    Refusal(
+                        code="INVALID_ARGUMENT",
+                        when="the upstream system rejects the input",
+                    ),
+                ),
+            ),
+        ),
+    ),
 )
 
 LINKS = (
@@ -427,6 +515,10 @@ LINKS = (
         tools=(
             "get_transcript",
             "list_transcripts",
+            "meeting_append",
+            "meeting_correct",
+            "meeting_finalize",
+            "meeting_get_final",
             "transcribe_audio",
             "transcribe_speech",
         ),
@@ -458,6 +550,10 @@ ROLES = (
             "get-transcript",
             "health-check",
             "list-transcripts",
+            "meeting-append",
+            "meeting-correct",
+            "meeting-finalize",
+            "meeting-get-final",
             "transcribe-audio",
             "transcribe-media-transcribe-segments",
             "transcribe-speech",
