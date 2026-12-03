@@ -39,7 +39,10 @@ def _server(monkeypatch, directory):
     return build_server("audio_transcriber", command_args=[])[1]
 
 
-async def _call(mcp, name, args, raises=False):
+async def _call(name, args, raises=False):
+    # One server per call: the tool-context ledger refuses a request id it has
+    # already served, and each in-memory client numbers its requests from the start.
+    mcp = build_server("audio_transcriber", command_args=[])[1]
     async with Client(mcp) as client:
         return await client.call_tool(name, args, raise_on_error=raises)
 
@@ -55,28 +58,27 @@ def test_list_and_get_by_recording_id_and_date(monkeypatch, tmp_path):
         assert ann.read_only_hint is True and ann.destructive_hint is False
         assert ann.idempotent_hint is True and ann.open_world_hint is False
 
-    full = asyncio.run(_call(mcp, "list_transcripts", {})).data
+    full = asyncio.run(_call("list_transcripts", {})).data
     assert [i["id"] for i in full["items"]] == ["a", "b", "c"]
     assert full["items"][1]["text"] == "two parts"
     assert full["items"][0]["date"] == "2026-01-02"
     assert full["truncated"] is False
 
-    by_id = asyncio.run(_call(mcp, "list_transcripts", {"recording_id": "c"})).data
+    by_id = asyncio.run(_call("list_transcripts", {"recording_id": "c"})).data
     assert [i["id"] for i in by_id["items"]] == ["c"]
     ranged = asyncio.run(
         _call(
-            mcp,
             "list_transcripts",
             {"date_from": "2026-01-02", "date_to": "2026-01-02"},
         )
     ).data
     assert [i["id"] for i in ranged["items"]] == ["a", "b"]
-    limited = asyncio.run(_call(mcp, "list_transcripts", {"limit": 2})).data
+    limited = asyncio.run(_call("list_transcripts", {"limit": 2})).data
     assert [i["id"] for i in limited["items"]] == ["a", "b"] and limited[
         "truncated"
     ] is True
 
-    got = asyncio.run(_call(mcp, "get_transcript", {"recording_id": "b"})).data
+    got = asyncio.run(_call("get_transcript", {"recording_id": "b"})).data
     assert (
         got["id"] == "b" and got["date"] == "2026-01-02" and got["text"] == "two parts"
     )
@@ -105,5 +107,5 @@ def test_refusals_write_nothing(monkeypatch, tmp_path):
     ]
     for tool, args, code in cases:
         with pytest.raises(Exception, match=code):
-            asyncio.run(_call(mcp, tool, args, raises=True))
+            asyncio.run(_call(tool, args, raises=True))
     assert sorted((p.name, p.read_bytes()) for p in tmp_path.iterdir()) == before

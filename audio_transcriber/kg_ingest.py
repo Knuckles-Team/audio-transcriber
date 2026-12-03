@@ -20,17 +20,19 @@ follow ``audio:<class>:<externalId>`` and ``node_type`` matches the classes fede
 
 from __future__ import annotations
 
+import hashlib
 import logging
 import os
 import re
+from pathlib import Path
 from typing import Any
 
 from scion_sdk.connector_identity import connector_name
 from scion_sdk.ingest import (
     ChangeSet,
+    ContractSource,
     Document,
     Entity,
-    IngestBinding,
     IngestError,
     IngestUnavailableError,
     KnowledgeIngest,
@@ -42,7 +44,15 @@ logger = logging.getLogger("AudioTranscriber.kg")
 
 _SOURCE = connector_name("audio_transcriber")
 _DOMAIN = "audio"
-_BINDING = IngestBinding(connector="audio-transcriber-mcp", stream=_DOMAIN)
+#: The local declaration the engine must have accepted: the connector's mappings.
+_DECLARATION = Path(__file__).parent / "ontology" / "mappings" / "source.yaml"
+
+#: The contract every binding of this connector runs under; its digest is the
+#: SHA-256 of the shipped mapping declaration, so a changed declaration is
+#: refused (``contract_not_accepted``) until the engine accepts the new one.
+CONTRACT = ContractSource(digest=hashlib.sha256(_DECLARATION.read_bytes()).hexdigest())
+
+_BINDING = CONTRACT.bind("audio-transcriber-mcp", _DOMAIN)
 
 
 def _to_entity(record: dict[str, Any]) -> Entity:

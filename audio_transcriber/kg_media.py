@@ -23,17 +23,18 @@ from typing import Any
 from scion_sdk.connector_identity import connector_name
 from scion_sdk.ingest import (
     ChangeSet,
-    IngestBinding,
     IngestUnavailableError,
     KnowledgeIngest,
     MediaAsset,
     current_ingest,
 )
 
+from audio_transcriber.kg_ingest import CONTRACT  # noqa: E402
+
 logger = logging.getLogger("AudioTranscriber.kg")
 
 _SOURCE = connector_name("audio_transcriber")
-_BINDING = IngestBinding(connector="audio-transcriber-mcp", stream="audio")
+_BINDING = CONTRACT.bind("audio-transcriber-mcp", "audio")
 
 # Whisper/transcription info keys worth carrying onto the media-asset record.
 _INFO_FIELDS = (

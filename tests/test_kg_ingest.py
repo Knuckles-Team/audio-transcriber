@@ -12,9 +12,10 @@ from __future__ import annotations
 from types import SimpleNamespace
 
 import pytest
-from scion_sdk.ingest import IngestError, KnowledgeIngest
+from scion_sdk.ingest import AcceptedContract, IngestError, KnowledgeIngest
 
 from audio_transcriber.kg_ingest import (
+    CONTRACT,
     ingest_documents,
     ingest_entities,
     ingest_transcription,
@@ -26,6 +27,9 @@ class _FakeTransport:
 
     def __init__(self):
         self.requests = []
+
+    async def accepted_contract(self, _connector: str) -> AcceptedContract:
+        return AcceptedContract(CONTRACT.digest)
 
     async def source_status(self, connector, stream):
         return SimpleNamespace(

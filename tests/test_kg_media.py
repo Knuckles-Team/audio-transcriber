@@ -10,8 +10,9 @@ import hashlib
 from types import SimpleNamespace
 
 import pytest
-from scion_sdk.ingest import KnowledgeIngest
+from scion_sdk.ingest import AcceptedContract, KnowledgeIngest
 
+from audio_transcriber.kg_ingest import CONTRACT
 from audio_transcriber.kg_media import ingest_audio_file
 
 
@@ -21,6 +22,9 @@ class _FakeTransport:
     def __init__(self):
         self.requests = []
         self.stored_blobs = []
+
+    async def accepted_contract(self, _connector):
+        return AcceptedContract(CONTRACT.digest)
 
     async def source_status(self, connector, stream):
         return SimpleNamespace(
