@@ -7,7 +7,7 @@ from typing import Any
 import pytest
 
 try:
-    import pyaudio  # noqa: F401
+    import pyaudio
 except ModuleNotFoundError:
     # pyaudio compiles against PortAudio and is not a package dependency; the
     # tests mock every call, so a stand-in module is enough.

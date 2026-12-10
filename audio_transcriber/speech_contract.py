@@ -26,7 +26,7 @@ import binascii
 import hashlib
 import mimetypes
 import shutil
-import subprocess  # nosec B404 - fixed argv, no shell, used only for ffmpeg
+import subprocess  # fixed argv, no shell, used only for ffmpeg
 import tempfile
 from collections.abc import Callable
 from pathlib import Path
@@ -124,7 +124,7 @@ def convert_to_wav(source: Path, target: Path, ffmpeg: str | None = None) -> boo
     binary = ffmpeg or shutil.which("ffmpeg")
     if not binary:
         return False
-    completed = subprocess.run(  # nosec B603 - fixed argv, no shell
+    completed = subprocess.run(  # fixed argv, no shell
         [
             binary,
             "-nostdin",
@@ -193,7 +193,7 @@ def transcribe_speech(
     model: str = "",
     backend: str = "",
     ffmpeg: str | None = None,
-    scratch_root: str = "/var/tmp",  # nosec B108 - mkdtemp below, private 0700 dir
+    scratch_root: str = "/var/tmp",  # mkdtemp below, private 0700 dir
 ) -> SpeechTranscript:
     """Validate, convert and transcribe one payload; return the typed result.
 
@@ -259,7 +259,7 @@ def transcribe_speech(
             result = transcribe(
                 path, language=language, task=task, word_timestamps=word_timestamps
             )
-        except Exception as exc:  # noqa: BLE001 - typed refusal, never a fake transcript
+        except Exception as exc:  # typed refusal, never a fake transcript
             return _refuse(
                 "TRANSCRIPTION_FAILED",
                 f"{type(exc).__name__}: transcription failed",

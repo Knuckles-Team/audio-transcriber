@@ -385,7 +385,7 @@ def register_media_sidecar_tools(mcp: FastMCP):
         # a random name and mode 0700, so bandit's B108 hit here is a false positive
         # on the "/var/tmp" substring, not on an actual predictable-path use.
         scratch_dir = Path(
-            tempfile.mkdtemp(prefix="audio-transcriber-sidecar-", dir="/var/tmp")  # nosec B108
+            tempfile.mkdtemp(prefix="audio-transcriber-sidecar-", dir="/var/tmp")
         )
         temp_path = scratch_dir / f"artifact{ext}"
 
