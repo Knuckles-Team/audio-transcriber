@@ -29,7 +29,7 @@ from scion_sdk.ingest import (
     current_ingest,
 )
 
-from audio_transcriber.kg_ingest import CONTRACT  # noqa: E402
+from audio_transcriber.kg_ingest import CONTRACT
 
 logger = logging.getLogger("AudioTranscriber.kg")
 
@@ -89,7 +89,7 @@ async def ingest_audio_file(
 
     try:
         receipt = await service.submit(_BINDING, ChangeSet(media=(asset,)))
-    except Exception as e:  # noqa: BLE001 — engine/store failure is non-fatal
+    except Exception as e:  # engine/store failure is non-fatal
         logger.warning("Operation failed: error_type=%s", type(e).__name__)
         return None
 

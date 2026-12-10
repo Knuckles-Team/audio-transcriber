@@ -17,11 +17,11 @@ from typing import Any, TextIO
 
 try:
     import pyaudio
-except ModuleNotFoundError:  # pragma: no cover - audio hardware lib is optional
+except ModuleNotFoundError:  # audio hardware lib is optional
     # pyaudio is only needed for microphone recording / audio-to-audio interaction.
     # File transcription and knowledge-graph ingestion work without it, so keep the
     # module importable when the native PortAudio library is absent.
-    pyaudio = None  # type: ignore[assignment]
+    pyaudio = None
 
 
 class TranscriberBackend(ABC):
@@ -62,14 +62,14 @@ def _decode_with_ffmpeg(file_path: str | Path) -> Any:
     faster-whisper unchanged.
     """
     import shutil
-    import subprocess  # nosec B404 - fixed argv, no shell
+    import subprocess  # fixed argv, no shell
 
     binary = shutil.which("ffmpeg")
     if not binary:
         return str(file_path)
     import numpy as np
 
-    completed = subprocess.run(  # nosec B603 - fixed argv, no shell
+    completed = subprocess.run(  # fixed argv, no shell
         [
             binary,
             "-nostdin",
@@ -106,7 +106,7 @@ def _ctranslate2_device() -> str:
         import ctranslate2
 
         return "cuda" if ctranslate2.get_cuda_device_count() > 0 else "cpu"
-    except Exception:  # noqa: BLE001 - no CUDA runtime means CPU
+    except Exception:  # no CUDA runtime means CPU
         return "cpu"
 
 
@@ -499,7 +499,7 @@ class AudioTranscriber:
                     lambda: asyncio.run(ingest_transcription(result, **coro_kwargs))
                 )
                 self.last_kg_result = future.result(timeout=30.0)
-        except Exception as e:  # noqa: BLE001 — KG ingestion is never fatal
+        except Exception as e:  # KG ingestion is never fatal
             self.logger.debug("KG ingest skipped: error_type=%s", type(e).__name__)
 
     def export(

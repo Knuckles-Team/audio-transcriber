@@ -129,9 +129,7 @@ def test_backend_failure_never_fabricates_text():
 
 
 @pytest.mark.spec("TRANSCRIBE-R002.3")
-@pytest.mark.skipif(
-    shutil.which("ffmpeg") is None, reason="ffmpeg binary not installed"
-)
+@pytest.mark.toolchain
 def test_non_canonical_audio_is_converted_with_ffmpeg():
     backend = _Backend()
     result = transcribe_speech(
@@ -225,9 +223,7 @@ def test_device_probe_needs_no_torch(monkeypatch):
 
 
 @pytest.mark.spec("TRANSCRIBE-R002.4")
-@pytest.mark.skipif(
-    shutil.which("ffmpeg") is None, reason="ffmpeg binary not installed"
-)
+@pytest.mark.toolchain
 def test_faster_whisper_gets_ffmpeg_decoded_samples(tmp_path):
     import numpy as np
 
