@@ -1,5 +1,7 @@
 # CONN-AUDIO-TRANSCRIBER-CONNECTOR-CONTENT — The connector serves its packaged content
 
+Part: conn.media.audio-transcriber — audio-transcriber
+
 Owner: audio-transcriber. Cross-repo IDs: `SCION-CONNECTOR-CONTROL-R071`, `SCION-CONNECTOR-CONTROL-R073`.
 
 ## Purpose and user stories

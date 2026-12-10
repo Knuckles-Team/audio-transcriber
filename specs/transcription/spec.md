@@ -1,5 +1,7 @@
 # TRANSCRIBE — Local-model speech transcription with egress controls
 
+Part: conn.media.audio-transcriber — audio-transcriber
+
 Owner: audio-transcriber. Cross-repo IDs: scion-sdk, medulla.
 Owner: audio-transcriber. Cross-repo IDs: scion-sdk, medulla.
 Public provenance: EG:49 (spec audit 2026-10-15).

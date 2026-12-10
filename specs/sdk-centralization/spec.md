@@ -1,5 +1,7 @@
 # CONN-AUDIO-TRANSCRIBER-SDK-CENTRALIZATION — Capabilities through the SDK
 
+Part: conn.media.audio-transcriber — audio-transcriber
+
 Owner: .. Cross-repo IDs: `SCION-CENTRALIZED-CAPABILITIES-R008`, `SCION-CENTRALIZED-CAPABILITIES-R040`.
 
 Extends: [SCION-CENTRALIZED-CAPABILITIES](https://github.com/Knuckles-Team/scion-sdk/blob/main/specs/centralized-capabilities/spec.md)
