@@ -1,5 +1,7 @@
 # CONN-AUDIO-TRANSCRIBER — Read-only operations
 
+Part: conn.media.audio-transcriber — audio-transcriber
+
 Owner: audio-transcriber. Cross-repo IDs: none.
 
 ## Purpose and user stories
