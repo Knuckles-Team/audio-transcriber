@@ -7,3 +7,4 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Order is pr
 - [ ] T001 [US1] CONN-AUDIO-TRANSCRIBER-SDK-CENTRALIZATION-R001 Capabilities come from the SDK (rollup).
 - [ ] T002 [US1] CONN-AUDIO-TRANSCRIBER-SDK-CENTRALIZATION-R001.1 TLS profile for secure streams.
 - [ ] T003 [US1] CONN-AUDIO-TRANSCRIBER-SDK-CENTRALIZATION-R001.2 Stream dependency from the SDK.
+- [x] T004 [US1] CONN-AUDIO-TRANSCRIBER-SDK-CENTRALIZATION-R002 Serve the scion-sdk 0.16 line: move the pin, relock, and bind the test.
