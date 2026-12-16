@@ -1,0 +1,37 @@
+{
+  "topic": "audio-transcriber — the connector serves its packaged content",
+  "voice": "af_heart",
+  "speed": 165,
+  "sentences": [
+    {
+      "beat": "hook",
+      "source": "README.md",
+      "text": "Consolidated Action-Routed MCP Tools: Minimizes token overhead and eliminates tool bloat in LLM contexts by grouping methods into optimized, togglable tool modules."
+    },
+    {
+      "beat": "framing",
+      "source": "README.md",
+      "text": "audio-transcriber serves its domain over MCP as an agent-connector-sdk connector."
+    },
+    {
+      "beat": "tools",
+      "source": "README.md",
+      "text": "This server use dynamic Action-Routed tools to optimize token overhead and maximize IDE compatibility."
+    },
+    {
+      "beat": "tools",
+      "source": "README.md",
+      "text": "Detailed tool schemas, parameter shapes, and validation constraints are preserved in docs/usage.md."
+    },
+    {
+      "beat": "connect",
+      "source": "README.md",
+      "text": "This agent wraps the Transcribe the operator's .wav .mp4 .mp3 .flac files to text or record the operator's own audio!"
+    },
+    {
+      "beat": "use",
+      "source": "README.md",
+      "text": "Enterprise-Grade Security: Complete support for Eunomia policies, OIDC token delegation, and granular execution context tracking."
+    }
+  ]
+}
