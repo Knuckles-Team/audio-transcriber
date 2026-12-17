@@ -42,6 +42,8 @@ The `audio-transcriber-mcp` server serves its packaged skills, prompts and ontol
 - **FR-002**: Expose avg_logprob (confidence) per transcript segment. Rows: `CONN-AUDIO-TRANSCRIBER-CONNECTOR-CONTENT-R003`.
 - **FR-003**: Default content. Rows: `CONN-AUDIO-TRANSCRIBER-CONNECTOR-CONTENT-R001`.
 - **FR-004**: Pack extends only the core ontology. Rows: `CONN-AUDIO-TRANSCRIBER-CONNECTOR-CONTENT-R004`.
+- **FR-005**: Audio-Transcriber-Mcp Operator agent. Rows: `CONN-AUDIO-TRANSCRIBER-CONNECTOR-CONTENT-R006`.
+- **FR-006**: Audio Transcription Specialist agent. Rows: `CONN-AUDIO-TRANSCRIBER-CONNECTOR-CONTENT-R007`.
 
 ## Success Criteria
 
@@ -49,6 +51,8 @@ The `audio-transcriber-mcp` server serves its packaged skills, prompts and ontol
 - **SC-002**: Expose avg_logprob (confidence) per transcript segment. Rows: `CONN-AUDIO-TRANSCRIBER-CONNECTOR-CONTENT-R003`.
 - **SC-003**: `resources/list` includes `skill://` and `ontology://`; `prompts/list` includes each packaged prompt. Planned test: `tests/test_default_content_surfaces.py::test_default_content_lists_skill_and_ontology_resources_and_prompts`. Rows: `CONN-AUDIO-TRANSCRIBER-CONNECTOR-CONTENT-R001`.
 - **SC-004**: No pack term redeclares a core term and no retired IRI base remains. Rows: `CONN-AUDIO-TRANSCRIBER-CONNECTOR-CONTENT-R004`.
+- **SC-005**: The prompt `audio-transcriber-mcp-operator` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-AUDIO-TRANSCRIBER-CONNECTOR-CONTENT-R006`.
+- **SC-006**: The prompt `transcription_specialist` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-AUDIO-TRANSCRIBER-CONNECTOR-CONTENT-R007`.
 
 ## Assumptions
 
@@ -63,3 +67,5 @@ The `audio-transcriber-mcp` server serves its packaged skills, prompts and ontol
 | FR-002 | `CONN-AUDIO-TRANSCRIBER-CONNECTOR-CONTENT-R003` | [plan.md](plan.md) | T-002 | [test-spec.md](test-spec.md) |
 | FR-003 | `CONN-AUDIO-TRANSCRIBER-CONNECTOR-CONTENT-R001` | [plan.md](plan.md) | T-003 | [test-spec.md](test-spec.md) |
 | FR-004 | `CONN-AUDIO-TRANSCRIBER-CONNECTOR-CONTENT-R004` | [plan.md](plan.md) | T-002 | [test-spec.md](test-spec.md) |
+| FR-005 | `CONN-AUDIO-TRANSCRIBER-CONNECTOR-CONTENT-R006` | [plan.md](plan.md) | T-003 | [test-spec.md](test-spec.md) |
+| FR-006 | `CONN-AUDIO-TRANSCRIBER-CONNECTOR-CONTENT-R007` | [plan.md](plan.md) | T-004 | [test-spec.md](test-spec.md) |

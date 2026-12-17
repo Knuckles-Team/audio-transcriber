@@ -58,6 +58,8 @@ The repository pre-commit hooks apply: `ruff-format`, `connector-standard`, `sec
 1. `CONN-AUDIO-TRANSCRIBER-CONNECTOR-CONTENT-R002`: (planned) The `audio-transcriber-mcp` console script runs `scion_sdk.cli:serve`, loads `audio_transcriber/__init__.py::connector`, and arbora will call the new tool through `fleet.call`; no list or get tool exists, only `audio_transcriber/mcp_server.py::transcribe_audio`, `transcribe_media` and `audio_ingest_transcription`.
 2. `CONN-AUDIO-TRANSCRIBER-CONNECTOR-CONTENT-R003`: (planned) The `audio-transcriber-mcp` console script runs `scion_sdk.cli:serve`; the tools `transcribe_audio` and `audio_ingest_transcription` in `audio_transcriber/mcp_server.py` call `AudioTranscriber.transcribe`, whose `FasterWhisperBackend.transcribe` at `audio_transcriber/audio_transcriber.py:126` already builds each segment with `avg_logprob`.
 3. `CONN-AUDIO-TRANSCRIBER-CONNECTOR-CONTENT-R001`: The `audio-transcriber-mcp` console script in pyproject.toml runs `scion_sdk.cli:serve`, which loads the `scion_sdk.connector` entry point `audio-transcriber-mcp = audio_transcriber:connector` and builds the server from `audio_transcriber/__init__.py::connector`.
+4. `CONN-AUDIO-TRANSCRIBER-CONNECTOR-CONTENT-R006`: MCP `prompts/list` -> `audio_transcriber/prompts/audio-transcriber-mcp-operator.json` served by the SDK from the package.
+5. `CONN-AUDIO-TRANSCRIBER-CONNECTOR-CONTENT-R007`: MCP `prompts/list` -> `audio_transcriber/prompts/transcription_specialist.json` served by the SDK from the package.
 
 ## Cross-repo seams
 
