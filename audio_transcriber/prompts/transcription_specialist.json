@@ -61,7 +61,8 @@
     },
     "guardrails": {
       "approval_required": [
-        "call audio_transcriber_interact"
+        "call audio_transcriber_interact",
+        "audio_transcriber_stop_stream"
       ],
       "never": [
         "expose a credential or a secret value"

@@ -565,7 +565,15 @@ ROLES = (
 #: (overwrites, deletes, sends, runs code or changes access); served as the tool's annotations.
 EFFECTS = {
     "audio_ingest_transcription": "write",
+    "audio_transcriber_export": "write",
+    "audio_transcriber_initiate_stream": "write",
+    "audio_transcriber_record": "write",
+    "audio_transcriber_save_stream": "write",
+    "audio_transcriber_stop_stream": "destructive",
+    "audio_transcriber_transcribe": "write",
     "meeting_append": "write",
     "meeting_correct": "write",
     "meeting_finalize": "write",
+    "transcribe_audio": "write",
+    "transcribe_media_transcribe_segments": "write",
 }
