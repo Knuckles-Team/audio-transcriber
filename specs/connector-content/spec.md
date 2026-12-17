@@ -44,6 +44,7 @@ The `audio-transcriber-mcp` server serves its packaged skills, prompts and ontol
 - **FR-004**: Pack extends only the core ontology. Rows: `CONN-AUDIO-TRANSCRIBER-CONNECTOR-CONTENT-R004`.
 - **FR-005**: Audio-Transcriber-Mcp Operator agent. Rows: `CONN-AUDIO-TRANSCRIBER-CONNECTOR-CONTENT-R006`.
 - **FR-006**: Audio Transcription Specialist agent. Rows: `CONN-AUDIO-TRANSCRIBER-CONNECTOR-CONTENT-R007`.
+- **FR-007**: Every prompt states what it changes and waits for approval on each destructive tool it names. Rows: `CONN-AUDIO-TRANSCRIBER-CONNECTOR-CONTENT-R008`.
 
 ## Success Criteria
 
@@ -53,6 +54,7 @@ The `audio-transcriber-mcp` server serves its packaged skills, prompts and ontol
 - **SC-004**: No pack term redeclares a core term and no retired IRI base remains. Rows: `CONN-AUDIO-TRANSCRIBER-CONNECTOR-CONTENT-R004`.
 - **SC-005**: The prompt `audio-transcriber-mcp-operator` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-AUDIO-TRANSCRIBER-CONNECTOR-CONTENT-R006`.
 - **SC-006**: The prompt `transcription_specialist` is named by exactly one row that states its outcome, tools, changes, approvals and refusals. Rows: `CONN-AUDIO-TRANSCRIBER-CONNECTOR-CONTENT-R007`.
+- **SC-007**: Every prompt states what it changes and waits for approval on each destructive tool it names. Rows: `CONN-AUDIO-TRANSCRIBER-CONNECTOR-CONTENT-R008`.
 
 ## Assumptions
 
@@ -69,3 +71,4 @@ The `audio-transcriber-mcp` server serves its packaged skills, prompts and ontol
 | FR-004 | `CONN-AUDIO-TRANSCRIBER-CONNECTOR-CONTENT-R004` | [plan.md](plan.md) | T-002 | [test-spec.md](test-spec.md) |
 | FR-005 | `CONN-AUDIO-TRANSCRIBER-CONNECTOR-CONTENT-R006` | [plan.md](plan.md) | T-003 | [test-spec.md](test-spec.md) |
 | FR-006 | `CONN-AUDIO-TRANSCRIBER-CONNECTOR-CONTENT-R007` | [plan.md](plan.md) | T-004 | [test-spec.md](test-spec.md) |
+| FR-007 | `CONN-AUDIO-TRANSCRIBER-CONNECTOR-CONTENT-R008` | plan.md Production caller chain | T-005 | tests/test_prompt_approval.py::test_every_prompt_waits_for_approval_on_the_destructive_tools_it_names |

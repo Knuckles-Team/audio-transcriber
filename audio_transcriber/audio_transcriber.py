@@ -15,6 +15,8 @@ from collections.abc import Iterator
 from pathlib import Path
 from typing import Any, TextIO
 
+from scion_sdk.mcp.destructive import destructive_operation
+
 try:
     import pyaudio
 except ModuleNotFoundError:  # audio hardware lib is optional
@@ -590,8 +592,13 @@ class AudioTranscriber:
         hours_marker = f"{hours:02d}:" if always_include_hours or hours > 0 else ""
         return f"{hours_marker}{minutes:02d}:{seconds_int:02d}{decimal_marker}{milliseconds:03d}"
 
+    @destructive_operation
     async def interact(self, server_url: str) -> None:
-        """Interact with PersonaPlex server via WebSocket."""
+        """Interact with PersonaPlex server via WebSocket.
+
+        Streams the microphone to the named server, so it is declared destructive:
+        the caller's approval rules apply before any audio leaves the machine.
+        """
         if self.pyaudio_instance is None:
             raise RuntimeError("Audio devices are unavailable (pyaudio not installed).")
         from .personaplex_client import PersonaPlexClient
