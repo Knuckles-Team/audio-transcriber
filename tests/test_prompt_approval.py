@@ -1,4 +1,4 @@
-"""Every prompt states what it changes and waits for approval on each destructive tool it names (CONN-AUDIO-TRANSCRIBER-CONNECTOR-CONTENT-R008)."""
+"""Every prompt states what it changes and waits for approval on each destructive tool it names (CONN-AUDIO-TRANSCRIBER-CONNECTOR-CONTENT-R011)."""
 
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pytest
 
-pytestmark = [pytest.mark.spec("CONN-AUDIO-TRANSCRIBER-CONNECTOR-CONTENT-R008")]
+pytestmark = [pytest.mark.spec("CONN-AUDIO-TRANSCRIBER-CONNECTOR-CONTENT-R011")]
 
 PROMPTS = Path(__file__).resolve().parents[1] / "audio_transcriber" / "prompts"
 MARK = "Changes and approval:"
