@@ -12,3 +12,4 @@ Each task line reads `- [ ] T001 [P] [US1] <ID>-R012.4 description`. Order is pr
 - [ ] T006 [US1] CONN-AUDIO-TRANSCRIBER-CONNECTOR-CONTENT-R006 Audio-Transcriber-Mcp Operator agent.
 - [ ] T007 [US1] CONN-AUDIO-TRANSCRIBER-CONNECTOR-CONTENT-R007 Audio Transcription Specialist agent.
 - [ ] T008 [US1] CONN-AUDIO-TRANSCRIBER-CONNECTOR-CONTENT-R008 Every prompt states what it changes and waits for approval on each destructive tool it names.
+- [ ] T009 [US1] CONN-AUDIO-TRANSCRIBER-CONNECTOR-CONTENT-R009 Every hand-written tool states its effect: read, write or destructive.

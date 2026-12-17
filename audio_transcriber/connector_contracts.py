@@ -560,3 +560,12 @@ ROLES = (
         ),
     ),
 )
+
+#: What each hand-written tool does: read, write (adds or edits, recoverable) or destructive
+#: (overwrites, deletes, sends, runs code or changes access); served as the tool's annotations.
+EFFECTS = {
+    "audio_ingest_transcription": "write",
+    "meeting_append": "write",
+    "meeting_correct": "write",
+    "meeting_finalize": "write",
+}
