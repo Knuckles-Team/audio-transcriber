@@ -92,3 +92,17 @@ Whisper model sizes (courtesy of [OpenAI Whisper](https://github.com/openai/whis
 | small | 244 M | `small.en` | `small` | ~2 GB | ~6x |
 | medium | 769 M | `medium.en` | `medium` | ~5 GB | ~2x |
 | large | 1550 M | N/A | `large` | ~10 GB | 1x |
+
+## Choosing which tools are exposed
+
+The set of tools a client sees can be narrowed at runtime so the model's context
+is not filled with tools it does not need. The shared SDK reads the same
+allow and deny lists from several places:
+
+- Command-line flags: `--tools` / `--toolsets` and `--disabled-tools` / `--disabled-toolsets`.
+- Environment variables: `MCP_ENABLED_TOOLS`, `MCP_DISABLED_TOOLS`, `MCP_ENABLED_TAGS`, `MCP_DISABLED_TAGS` (comma-separated).
+- HTTP request headers: `x-mcp-enabled-tools`, `x-mcp-disabled-tools`, `x-mcp-enabled-tags`, `x-mcp-disabled-tags`.
+- HTTP query parameters on the connection URL: `?tools=tool1,tool2` and `?tags=tag1`.
+
+Per-domain `*TOOL` switches (for example `AUDIO_PROCESSINGTOOL=false`) remove a whole tool
+domain; the full list is in `.env.example`.
